@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dzakwaan Muhammad Mufiid — Personal Branding</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg: #0a0a14;
+  --bg-2: #0f0f1c;
+  --card: #13131f;
+  --border: rgba(245, 185, 66, 0.18);
+  --accent: #f5b942;
+  --accent-2: #e87a3e;
+  --accent-3: #c4a574;
+  --fg: #f5f0e8;
+  --muted: #8b8b9a;
+}
+
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.font-display { font-family: 'Cormorant Garamond', serif; }
+
+.bg-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at top left, rgba(245, 185, 66, 0.10), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(232, 122, 62, 0.08), transparent 50%),
+    radial-gradient(ellipse at center, rgba(196, 165, 116, 0.04), transparent 70%);
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 185, 66, 0.08), transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  filter: blur(30px);
+  transition: opacity 0.3s ease;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.nav-link:hover, .nav-link.active { color: var(--accent); }
+.nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+.page {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+.page.active { display: block; animation: pageEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.glow-text { text-shadow: 0 0 40px rgba(245, 185, 66, 0.4); }
+
+.glow-box {
+  box-shadow: 
+    0 0 60px rgba(245, 185, 66, 0.2),
+    0 0 120px rgba(232, 122, 62, 0.1),
+    0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hero-image-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(circle, rgba(245, 185, 66, 0.35), transparent 70%);
+  filter: blur(50px);
+  z-index: -1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--bg);
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(245, 185, 66, 0.35);
+}
+
+.btn-primary:hover::before { left: 100%; }
+
+.btn-ghost {
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-weight: 500;
+  padding: 0.875rem 2rem;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(245, 185, 66, 0.05);
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  text-decoration: none;
+  color: var(--fg);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.social-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(245, 185, 66, 0.1));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.social-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(245, 185, 66, 0.18);
+}
+
+.social-card:hover::before { opacity: 1; }
+.social-card > * { position: relative; z-index: 1; }
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+
+.social-card:hover .social-icon { transform: scale(1.1) rotate(-5deg); }
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.6s ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(245, 185, 66, 0.35);
+  transform: translateY(-5px);
+}
+
+.skill-card:hover::before { width: 100%; }
+
+.timeline-item {
+  position: relative;
+  padding-left: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 20px rgba(245, 185, 66, 0.7);
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item:last-child::after { display: none; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+.floating { animation: float 6s ease-in-out infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.page-indicator {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.page-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(245, 185, 66, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  border: none;
+  padding: 0;
+}
+
+.page-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(245, 185, 66, 0.8);
+  transform: scale(1.4);
+}
+
+.page-dot:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.tool-tile {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.tool-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  background: rgba(245, 185, 66, 0.04);
+}
+
+@media (max-width: 768px) {
+  .page-indicator { display: none; }
+  .stat-number { font-size: 2.5rem; }
+  .nav-link { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-atmosphere"></div>
+<canvas id="particles"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="grain"></div>
+
+<header class="fixed top-0 left-0 right-0 z-40 px-6 md:px-12 py-5 backdrop-blur-xl" style="background: rgba(10, 10, 20, 0.75); border-bottom: 1px solid var(--border);">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3 cursor-pointer" data-page="home">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center font-display text-xl font-bold" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--bg);">D</div>
+      <div class="hidden md:block">
+        <div class="font-display text-lg leading-tight">Dzakwaan M.M.</div>
+        <div class="text-[10px] tracking-widest uppercase" style="color: var(--muted);">XI TKJ 1 · SMKN 13 Bandung</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-5 md:gap-8">
+      <a class="nav-link active" data-page="home">Beranda</a>
+      <a class="nav-link" data-page="about">Tentang</a>
+      <a class="nav-link" data-page="skills">Keahlian</a>
+      <a class="nav-link" data-page="contact">Kontak</a>
+    </div>
+  </nav>
+</header>
+
+<div class="page-indicator">
+  <button class="page-dot active" data-page="home" data-label="Beranda" aria-label="Beranda"></button>
+  <button class="page-dot" data-page="about" data-label="Tentang" aria-label="Tentang"></button>
+  <button class="page-dot" data-page="skills" data-label="Keahlian" aria-label="Keahlian"></button>
+  <button class="page-dot" data-page="contact" data-label="Kontak" aria-label="Kontak"></button>
+</div>
+
+<main>
+  <!-- ===== PAGE 1: HOME ===== -->
+  <section class="page active" id="home">
+    <div class="min-h-screen flex items-center px-6 md:px-12 pt-28 pb-12">
+      <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 text-[11px] tracking-[0.2em] uppercase" style="border: 1px solid var(--border); color: var(--accent);">
+              <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
+              Personal Branding · 2025
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-light leading-[0.95] mb-6">
+              Halo, saya<br>
+              <span class="font-semibold glow-text italic" style="color: var(--accent);">Dzakwaan</span><br>
+              <span class="font-medium">Muhammad Mufiid</span>
+            </h1>
+            <p class="text-base md:text-xl max-w-xl mb-8 leading-relaxed" style="color: var(--muted);">
+              Pelajar SMKN 13 Bandung dari jurusan Teknik Komputer dan Jaringan. Membangun fondasi di dunia teknologi, satu langkah kecil setiap harinya.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button class="btn-primary" data-go="contact">
+                <i class="fas fa-paper-plane mr-2"></i>Hubungi Saya
+              </button>
+              <button class="btn-ghost" data-go="about">
+                Selengkapnya<i class="fas fa-arrow-right ml-2"></i>
+              </button>
+            </div>
+            <div class="mt-12 grid grid-cols-3 gap-6 max-w-md">
+              <div>
+                <div class="stat-number">XVI</div>
+                <div class="text-[10px] mt-1 tracking-widest uppercase" style="color: var(--muted);">Umur</div>
+              </div>
+              <div>
+                <div class="stat-number">XI</div>
+                <div class="text-[10px] mt-1 tracking-widest uppercase" style="color: var(--muted);">Kelas</div>
+              </div>
+              <div>
+                <div class="stat-number">TKJ</div>
+                <div class="text-[10px] mt-1 tracking-widest uppercase" style="color: var(--muted);">Jurusan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+          <div class="hero-image-wrap floating reveal">
+            <div class="relative">
+              <img src="https://z-cdn-media.chatglm.cn/files/35a44cf5-34d9-44c0-a4cb-9867a2c7013a.png?auth_key=1881869006-617e66ce678f466aa8686110ed24db98-0-d8e183f94347bd379bec8611a1530ec8" 
+                   alt="Dzakwaan Muhammad Mufiid" 
+                   class="rounded-2xl object-cover w-72 md:w-80 lg:w-96 glow-box" 
+                   style="border: 1px solid var(--border);">
+              <div class="absolute -bottom-4 -right-4 px-4 py-2 rounded-lg text-xs font-medium backdrop-blur-md" style="background: rgba(19,19,31,0.9); border: 1px solid var(--border); color: var(--accent);">
+                <i class="fas fa-graduation-cap mr-2"></i>SMKN 13 Bandung
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="py-8 overflow-hidden" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="marquee font-display text-3xl md:text-5xl">
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Networking</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Hardware</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Linux</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Server</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Troubleshooting</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Cisco</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Mikrotik</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Networking</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Hardware</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Linux</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Server</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Troubleshooting</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Cisco</span>
+        <span class="mx-6" style="color: var(--accent);">✦</span><span class="mx-3">Mikrotik</span>
+      </div>
+    </div>
+    
+    <div class="py-24 px-6 md:px-12">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <div class="text-7xl font-display mb-2 leading-none" style="color: var(--accent);">"</div>
+        <p class="font-display text-2xl md:text-4xl font-light italic leading-snug mb-6">
+          Belajar bukan tentang menjadi yang terbaik di antara yang lain, tapi menjadi versi terbaik dari diri sendiri di hari ini.
+        </p>
+        <div class="text-xs tracking-[0.3em] uppercase" style="color: var(--muted);">— Dzakwaan M.M.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 2: ABOUT ===== -->
+  <section class="page" id="about">
+    <div class="min-h-screen px-6 md:px-12 pt-32 pb-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16 reveal">
+          <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">02 — Tentang Saya</div>
+          <h2 class="font-display text-5xl md:text-7xl font-light leading-tight">
+            Lebih dekat dengan<br>
+            <span class="italic font-semibold" style="color: var(--accent);">sosok di balik layar</span>
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 mb-24">
+          <div class="lg:col-span-5 reveal">
+            <div class="sticky top-32">
+              <div class="relative">
+                <img src="https://z-cdn-media.chatglm.cn/files/35a44cf5-34d9-44c0-a4cb-9867a2c7013a.png?auth_key=1881869006-617e66ce678f466aa8686110ed24db98-0-d8e183f94347bd379bec8611a1530ec8" 
+                     alt="Dzakwaan" 
+                     class="rounded-2xl w-full glow-box" 
+                     style="border: 1px solid var(--border);">
+                <div class="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs backdrop-blur-md" style="background: rgba(10,10,20,0.7); border: 1px solid var(--border); color: var(--accent);">
+                  <i class="fas fa-circle text-[6px] mr-1.5 animate-pulse"></i>Online
+                </div>
+              </div>
+              <div class="mt-6 grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                  <div class="text-[10px] uppercase tracking-widest" style="color: var(--muted);">Lokasi</div>
+                  <div class="font-display text-lg mt-1">Bandung, ID</div>
+                </div>
+                <div class="p-4 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                  <div class="text-[10px] uppercase tracking-widest" style="color: var(--muted);">Status</div>
+                  <div class="font-display text-lg mt-1">Pelajar</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div class="space-y-6 text-base md:text-lg leading-relaxed">
+              <p>
+                Saya <span style="color: var(--accent);">Dzakwaan Muhammad Mufiid</span>, seorang pelajar kelas XI di program keahlian <em>Teknik Komputer dan Jaringan</em> di SMKN 13 Bandung. Dunia teknologi bukan sekadar mata pelajaran bagi saya — ia adalah ruang bereksplorasi yang tak pernah habis.
+              </p>
+              <p style="color: var(--muted);">
+                Setiap baris konfigurasi, setiap kabel UTP yang saya crimping, setiap server yang berhasil saya setup — semuanya adalah cara saya memahami bagaimana dunia digital terhubung satu sama lain. Saya percaya bahwa fondasi yang kuat di dunia networking adalah pintu menuju banyak peluang di masa depan.
+              </p>
+              <p style="color: var(--muted);">
+                Di luar sekolah, saya senang mengeksplorasi hal-hal baru — mulai dari sistem operasi berbasis Linux, konfigurasi perangkat jaringan, hingga sedikit mengenal dunia pemrograman. Saya percaya, jangan pernah berhenti belajar.
+              </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-2 gap-4">
+              <div class="p-5 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <i class="fas fa-school text-2xl mb-3" style="color: var(--accent);"></i>
+                <div class="font-display text-xl">SMKN 13 Bandung</div>
+                <div class="text-xs mt-1" style="color: var(--muted);">Sekolah</div>
+              </div>
+              <div class="p-5 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <i class="fas fa-network-wired text-2xl mb-3" style="color: var(--accent);"></i>
+                <div class="font-display text-xl">Teknik Komputer & Jaringan</div>
+                <div class="text-xs mt-1" style="color: var(--muted);">Jurusan</div>
+              </div>
+              <div class="p-5 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <i class="fas fa-users text-2xl mb-3" style="color: var(--accent);"></i>
+                <div class="font-display text-xl">XI TKJ 1</div>
+                <div class="text-xs mt-1" style="color: var(--muted);">Kelas</div>
+              </div>
+              <div class="p-5 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <i class="fas fa-map-marker-alt text-2xl mb-3" style="color: var(--accent);"></i>
+                <div class="font-display text-xl">Bandung</div>
+                <div class="text-xs mt-1" style="color: var(--muted);">Kota</div>
+              </div>
+            </div>
+
+            <div class="mt-10">
+              <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">Minat & Hobi</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Networking</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Linux</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Server Administration</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Cyber Security</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Gaming</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Photography</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Musik</span>
+                <span class="px-4 py-2 rounded-full text-sm" style="background: var(--card); border: 1px solid var(--border);">Baca Buku</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">Perjalanan</div>
+          <h3 class="font-display text-3xl md:text-4xl mb-10">Jejak pendidikan & capaian</h3>
+          <div class="max-w-3xl">
+            <div class="timeline-item">
+              <div class="text-[10px] uppercase tracking-widest mb-1" style="color: var(--muted);">2024 — Sekarang</div>
+              <h4 class="font-display text-2xl mb-2">Kelas XI TKJ 1 — SMKN 13 Bandung</h4>
+              <p style="color: var(--muted);">Memperdalam materi networking, administrasi server, dan keamanan jaringan. Aktif dalam praktikum konfigurasi perangkat jaringan seperti Cisco dan MikroTik.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="text-[10px] uppercase tracking-widest mb-1" style="color: var(--muted);">2023 — 2024</div>
+              <h4 class="font-display text-2xl mb-2">Kelas X TKJ — SMKN 13 Bandung</h4>
+              <p style="color: var(--muted);">Mengenal dasar-dasar komputer, perakitan PC, sistem operasi, dan pengenalan jaringan komputer. Mulai terbiasa dengan praktikum hardware dan software.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="text-[10px] uppercase tracking-widest mb-1" style="color: var(--muted);">2020 — 2023</div>
+              <h4 class="font-display text-2xl mb-2">SMP — Sekolah Menengah Pertama</h4>
+              <p style="color: var(--muted);">Menemukan ketertarikan pada dunia teknologi dan komputer, mulai bereksplorasi dengan software dan hardware sederhana di rumah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 3: SKILLS ===== -->
+  <section class="page" id="skills">
+    <div class="min-h-screen px-6 md:px-12 pt-32 pb-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16 reveal">
+          <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">03 — Keahlian & Proyek</div>
+          <h2 class="font-display text-5xl md:text-7xl font-light leading-tight">
+            Yang saya pelajari,<br>
+            <span class="italic font-semibold" style="color: var(--accent);">yang saya kuasai</span>
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+          <div class="skill-card reveal">
+            <div class="flex items-start justify-between mb-4">
+              <i class="fas fa-network-wired text-3xl" style="color: var(--accent);"></i>
+              <span class="text-xs px-2 py-1 rounded font-medium" style="background: rgba(245,185,66,0.1); color: var(--accent);">90%</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Networking</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">Konfigurasi router, switch, subnetting, dan topologi jaringan komputer.</p>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--bg-2);">
+              <div class="h-full rounded-full skill-bar" data-width="90%" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="flex items-start justify-between mb-4">
+              <i class="fab fa-linux text-3xl" style="color: var(--accent);"></i>
+              <span class="text-xs px-2 py-1 rounded font-medium" style="background: rgba(245,185,66,0.1); color: var(--accent);">85%</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Linux Administration</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">Debian, Ubuntu, CentOS. Manajemen paket, user, permission, dan service.</p>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--bg-2);">
+              <div class="h-full rounded-full skill-bar" data-width="85%" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="flex items-start justify-between mb-4">
+              <i class="fas fa-server text-3xl" style="color: var(--accent);"></i>
+              <span class="text-xs px-2 py-1 rounded font-medium" style="background: rgba(245,185,66,0.1); color: var(--accent);">80%</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Server Setup</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">Web server, DNS, DHCP, FTP, Mail server — konfigurasi & maintenance.</p>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--bg-2);">
+              <div class="h-full rounded-full skill-bar" data-width="80%" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="flex items-start justify-between mb-4">
+              <i class="fas fa-microchip text-3xl" style="color: var(--accent);"></i>
+              <span class="text-xs px-2 py-1 rounded font-medium" style="background: rgba(245,185,66,0.1); color: var(--accent);">88%</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Hardware PC</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">Perakitan, troubleshooting, dan perawatan komputer serta komponennya.</p>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--bg-2);">
+              <div class="h-full rounded-full skill-bar" data-width="88%" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="flex items-start justify-between mb-4">
+              <i class="fas fa-shield-alt text-3xl" style="color: var(--accent);"></i>
+              <span class="text-xs px-2 py-1 rounded font-medium" style="background: rgba(245,185,66,0.1); color: var(--accent);">75%</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Network Security</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">Firewall, VPN, dan dasar-dasar keamanan jaringan dari ancaman eksternal.</p>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--bg-2);">
+              <div class="h-full rounded-full skill-bar" data-width="75%" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="flex items-start justify-between mb-4">
+              <i class="fas fa-code text-3xl" style="color: var(--accent);"></i>
+              <span class="text-xs px-2 py-1 rounded font-medium" style="background: rgba(245,185,66,0.1); color: var(--accent);">60%</span>
+            </div>
+            <h3 class="font-display text-2xl mb-2">Basic Programming</h3>
+            <p class="text-sm mb-4" style="color: var(--muted);">Python, Bash scripting, dan HTML/CSS — masih dalam tahap pengembangan.</p>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--bg-2);">
+              <div class="h-full rounded-full skill-bar" data-width="60%" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-24 reveal">
+          <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">Tools & Teknologi</div>
+          <h3 class="font-display text-3xl md:text-4xl mb-8">Peralatan yang saya gunakan</h3>
+          <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+            <div class="tool-tile">
+              <i class="fas fa-network-wired text-3xl mb-2" style="color: var(--accent);"></i>
+              <div class="text-xs">Cisco</div>
+            </div>
+            <div class="tool-tile">
+              <i class="fas fa-wifi text-3xl mb-2" style="color: var(--accent);"></i>
+              <div class="text-xs">MikroTik</div>
+            </div>
+            <div class="tool-tile">
+              <i class="fab fa-linux text-3xl mb-2" style="color: var(--accent);"></i>
+              <div class="text-xs">Linux</div>
+            </div>
+            <div class="tool-tile">
+              <i class="fab fa-windows text-3xl mb-2" style="color: var(--accent);"></i>
+              <div class="text-xs">Windows</div>
+            </div>
+            <div class="tool-tile">
+              <i class="fas fa-terminal text-3xl mb-2" style="color: var(--accent);"></i>
+              <div class="text-xs">CLI</div>
+            </div>
+            <div class="tool-tile">
+              <i class="fab fa-python text-3xl mb-2" style="color: var(--accent);"></i>
+              <div class="text-xs">Python</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center reveal py-12">
+          <div class="font-display text-2xl md:text-4xl mb-6 font-light">
+            Tertarik untuk berkolaborasi atau berdiskusi?<br>
+            <span class="italic" style="color: var(--accent);">Mari terhubung.</span>
+          </div>
+          <button class="btn-primary" data-go="contact">
+            <i class="fas fa-arrow-right mr-2"></i>Lihat Kontak
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 4: CONTACT ===== -->
+  <section class="page" id="contact">
+    <div class="min-h-screen px-6 md:px-12 pt-32 pb-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16 reveal">
+          <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">04 — Kontak</div>
+          <h2 class="font-display text-5xl md:text-7xl font-light leading-tight">
+            Mari terhubung &<br>
+            <span class="italic font-semibold" style="color: var(--accent);">berkenalan</span>
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 reveal">
+            <img src="https://z-cdn-media.chatglm.cn/files/35a44cf5-34d9-44c0-a4cb-9867a2c7013a.png?auth_key=1881869006-617e66ce678f466aa8686110ed24db98-0-d8e183f94347bd379bec8611a1530ec8" 
+                 alt="Dzakwaan" 
+                 class="rounded-2xl w-full max-w-xs mb-6 glow-box" 
+                 style="border: 1px solid var(--border);">
+            <h3 class="font-display text-3xl mb-2">Dzakwaan Muhammad Mufiid</h3>
+            <p style="color: var(--muted);">Pelajar · XI TKJ 1 · SMKN 13 Bandung</p>
+
+            <div class="mt-8 space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(245,185,66,0.1);">
+                  <i class="fas fa-envelope" style="color: var(--accent);"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] uppercase tracking-widest" style="color: var(--muted);">Email</div>
+                  <div class="text-sm break-all">dzakwaanmuhammadmufid@gmail.com</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(245,185,66,0.1);">
+                  <i class="fas fa-map-marker-alt" style="color: var(--accent);"></i>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase tracking-widest" style="color: var(--muted);">Lokasi</div>
+                  <div class="text-sm">Bandung, Jawa Barat, Indonesia</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl" style="background: var(--card); border: 1px solid var(--border);">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(245,185,66,0.1);">
+                  <i class="fas fa-school" style="color: var(--accent);"></i>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase tracking-widest" style="color: var(--muted);">Sekolah</div>
+                  <div class="text-sm">SMKN 13 Bandung</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div class="text-xs tracking-[0.3em] uppercase mb-4" style="color: var(--accent);">Media Sosial</div>
+            <h3 class="font-display text-3xl md:text-4xl mb-4">Temukan saya di platform favorit Anda</h3>
+            <p class="mb-8 text-base" style="color: var(--muted);">Klik salah satu platform di bawah untuk langsung terhubung ke akun saya. Saya selalu terbuka untuk ngobrol, kolaborasi, atau sekadar bertukar pikiran seputar dunia teknologi.</p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <a href="https://instagram.com/wnzzzzwnzzzz" target="_blank" rel="noopener" class="social-card">
+                <div class="social-icon" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);">
+                  <i class="fab fa-instagram text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="font-medium">Instagram</div>
+                  <div class="text-xs" style="color: var(--muted);">@wnzzzzwnzzzz</div>
+                </div>
+                <i class="fas fa-arrow-right" style="color: var(--accent);"></i>
+              </a>
+
+              <a href="https://wa.me/6281804066604" target="_blank" rel="noopener" class="social-card">
+                <div class="social-icon" style="background: #25d366;">
+                  <i class="fab fa-whatsapp text-white"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="font-medium">WhatsApp</div>
+                  <div class="text-xs" style="color: var(--muted);">+62 818-0406-6604</div>
+                </div>
+                <i class="fas fa-arrow-right" style="color: var(--accent);"></i>
+              </a>
+
+              <a href="mailto:dzakwaanmuhammadmufid@gmail.com" target="_blank" rel="noopener" class="social-card">
+                <div class="social-icon" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+                  <i class="fas fa-envelope text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium">Email</div>
+                  <div class="text-xs break-all" style="color: var(--muted);">dzakwaanmuhammadmufid@gmail.com</div>
+                </div>
+                <i class="fas fa-arrow-right" style="color: var(--accent);"></i>
+              </a>
+            </div>
+
+            <div class="mt-10 p-6 rounded-2xl" style="background: var(--card); border: 1px solid var(--border);">
+              <div class="font-display text-2xl italic mb-3" style="color: var(--accent);">"Pertemanan adalah benih dari kolaborasi."</div>
+              <p class="text-sm" style="color: var(--muted);">Jangan ragu menyapa. Saya percaya bahwa setiap percakapan bisa membuka pintu menuju peluang yang tak terduga.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-24 pt-10 flex flex-col md:flex-row items-center justify-between gap-4" style="border-top: 1px solid var(--border);">
+          <div class="text-sm" style="color: var(--muted);">© 2025 Dzakwaan Muhammad Mufiid. Dibuat dengan <i class="fas fa-heart" style="color: var(--accent);"></i> di Bandung.</div>
+          <div class="flex items-center gap-4">
+            <button class="text-sm hover:text-amber-400 transition" style="color: var(--muted); background: none; border: none; cursor: pointer;" data-go="home">Kembali ke Beranda</button>
+            <span style="color: var(--border);">|</span>
+            <div class="text-sm" style="color: var(--muted);">XI TKJ 1 · SMKN 13 Bandung</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== Page Navigation =====
+const navLinks = document.querySelectorAll('[data-page]');
+const pageDots = document.querySelectorAll('.page-dot');
+const goButtons = document.querySelectorAll('[data-go]');
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+    p.querySelectorAll('.reveal').forEach(el => el.classList.remove('show'));
+    p.querySelectorAll('.skill-bar').forEach(bar => bar.style.width = '0%');
+  });
+  const target = document.getElementById(pageId);
+  if (!target) return;
+  target.classList.add('active');
+  
+  setTimeout(() => {
+    target.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), i * 120);
+    });
+    target.querySelectorAll('.skill-bar').forEach((bar, i) => {
+      setTimeout(() => bar.style.width = bar.dataset.width, 400 + i * 100);
+    });
+  }, 150);
+  
+  navLinks.forEach(l => l.classList.toggle('active', l.dataset.page === pageId));
+  pageDots.forEach(d => d.classList.toggle('active', d.dataset.page === pageId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
+pageDots.forEach(dot => {
+  dot.addEventListener('click', () => showPage(dot.dataset.page));
+});
+
+goButtons.forEach(btn => {
+  btn.addEventListener('click', () => showPage(btn.dataset.go));
+});
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('#home .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), i * 150);
+    });
+  }, 300);
+});
+
+// ===== Particle System =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouse = { x: -1000, y: -1000 };
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset(true);
+  }
+  reset(initial = false) {
+    this.x = Math.random() * canvas.width;
+    this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+    this.size = Math.random() * 1.8 + 0.4;
+    this.speedY = -Math.random() * 0.5 - 0.15;
+    this.speedX = (Math.random() - 0.5) * 0.25;
+    this.opacity = Math.random() * 0.5 + 0.2;
+    this.hue = Math.random() > 0.4 ? 40 : 28;
+    this.twinkle = Math.random() * Math.PI * 2;
+    this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    this.twinkle += this.twinkleSpeed;
+    
+    const dx = this.x - mouse.x;
+    const dy = this.y - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 120) {
+      const force = (120 - dist) / 120;
+      this.x += (dx / dist) * force * 1.5;
+      this.y += (dy / dist) * force * 1.5;
+    }
+    
+    if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+      this.reset();
+    }
+  }
+  draw() {
+    const flicker = (Math.sin(this.twinkle) + 1) / 2;
+    const opacity = this.opacity * (0.5 + flicker * 0.5);
+    const radius = Math.max(0.2, this.size);
+    
+    const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, radius * 5);
+    grad.addColorStop(0, `hsla(${this.hue}, 90%, 65%, ${opacity})`);
+    grad.addColorStop(0.4, `hsla(${this.hue}, 85%, 55%, ${opacity * 0.3})`);
+    grad.addColorStop(1, `hsla(${this.hue}, 85%, 55%, 0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, radius * 5, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.fillStyle = `hsla(${this.hue}, 100%, 85%, ${opacity})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 70; i++) {
+  particles.push(new Particle());
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ===== Cursor Glow =====
+const cursorGlow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseleave', () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+});
+
+// ===== Keyboard navigation =====
+const pageOrder = ['home', 'about', 'skills', 'contact'];
+document.addEventListener('keydown', (e) => {
+  const current = document.querySelector('.page.active').id;
+  const idx = pageOrder.indexOf(current);
+  if (e.key === 'ArrowRight' && idx < pageOrder.length - 1) {
+    showPage(pageOrder[idx + 1]);
+  } else if (e.key === 'ArrowLeft' && idx > 0) {
+    showPage(pageOrder[idx - 1]);
+  }
+});
+</script>
+
+</body>
+</html>
